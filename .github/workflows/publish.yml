@@ -10,7 +10,7 @@ on:
 
 jobs:
   prepare-and-check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       publish_to_pypi: ${{ steps.version_check.outputs.publish_to_pypi }}
       publish_to_testpypi: ${{ steps.version_check.outputs.publish_to_testpypi }}
@@ -37,7 +37,7 @@ jobs:
   build-and-publish:
     needs: prepare-and-check
     if: needs.prepare-and-check.outputs.publish_to_pypi == 'true' || needs.prepare-and-check.outputs.publish_to_testpypi == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       id-token: write
       contents: write
